@@ -1,6 +1,5 @@
 ---
 import { href, site } from '../site';
-import Xiaohei from '../components/Xiaohei.astro';
 import '../styles/global.css';
 
 interface Props {
@@ -13,10 +12,7 @@ const { title, description = site.description, section } = Astro.props;
 const pageTitle = title ? `${title} · ${site.name}` : site.name;
 const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
 const repository = import.meta.env.PUBLIC_REPOSITORY_URL;
-const navigation = [
-  { id: 'home', name: '首页', path: '' },
-  { id: 'posts', name: '文章', path: 'posts/' },
-] as const;
+const immersive = section === 'home';
 ---
 
 <!doctype html>
@@ -25,36 +21,28 @@ const navigation = [
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#f8f8f1" />
+    <meta name="theme-color" content={immersive ? '#233225' : '#f8f8f1'} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     {canonical && <link rel="canonical" href={canonical.href} />}
     <link rel="icon" type="image/png" href={href('xiaohei/main-base.png')} />
     <title>{pageTitle}</title>
   </head>
-  <body>
+  <body class:list={{ immersive }}>
     <a class="skip-link" href="#main">跳到正文</a>
     <header class="site-header">
       <div class="wrap header-inner">
-        <div class="header-brand">
-          <Xiaohei />
-          <a class="brand" href={href()}>{site.name}</a>
-        </div>
-        <nav aria-label="主导航">
-          {navigation.map(({ id, name, path }) => (
-            <a href={href(path)} aria-current={section === id ? 'page' : undefined}>{name}</a>
-          ))}
-        </nav>
+        <a class="brand" href={href()}>{site.name}</a>
       </div>
     </header>
     <main id="main" class="wrap">
       <slot />
     </main>
-    <footer class="site-footer">
+    {!immersive && <footer class="site-footer">
       <div class="wrap footer-inner">
         <a class="brand" href={href()}>{site.name}</a>
         {repository && <a class="text-link" href={repository}>GitHub <span class="visually-hidden">站点源码</span></a>}
       </div>
-    </footer>
+    </footer>}
   </body>
 </html>

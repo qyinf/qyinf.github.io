@@ -1,38 +1,22 @@
 ---
 import { href } from '../site';
 
-interface Props {
-  panel?: boolean;
-}
-
-const { panel = false } = Astro.props;
 const idle = href('xiaohei/main-base.png');
 const motions = [
-  { file: 'main-wave.webp', label: '打招呼', message: '你好呀！', duration: 3120 },
-  { file: 'main-play-heixiu.webp', label: '玩嘿咻', message: '来和嘿咻玩！', duration: 1920 },
-  { file: 'main-run.webp', label: '奔跑', message: '跑起来啦！', duration: 1920 },
-  { file: 'main-roll.webp', label: '翻滚', message: '打个滚！', duration: 1920 },
-  { file: 'main-eat.webp', label: '吃鸡腿', message: '开饭啦！', duration: 1760 },
-  { file: 'main-celebrate.webp', label: '庆祝', message: '好耶！', duration: 1600 },
+  { file: 'main-wave.webp', message: '小黑在打招呼', duration: 3120 },
+  { file: 'main-play-heixiu.webp', message: '小黑在玩嘿咻', duration: 1920 },
+  { file: 'main-run.webp', message: '小黑在奔跑', duration: 1920 },
+  { file: 'main-roll.webp', message: '小黑在翻滚', duration: 1920 },
+  { file: 'main-eat.webp', message: '小黑在吃鸡腿', duration: 1760 },
+  { file: 'main-celebrate.webp', message: '小黑在庆祝', duration: 1600 },
 ].map(({ file, ...motion }) => ({ ...motion, src: href(`xiaohei/${file}`) }));
 ---
 
-<div class:list={['mascot', { 'mascot-panel': panel }]}
-  data-xiaohei data-idle={idle} data-motions={JSON.stringify(motions)}>
-  {panel && <h2 id="xiaohei-heading">和小黑玩</h2>}
-  <div class="stage">
-    <button class="avatar" type="button" data-avatar aria-label="和罗小黑互动" title="点一下小黑">
-      <img src={idle} width="200" height="200" alt="" />
-    </button>
-  </div>
-  <p class="reaction" role="status"></p>
-  {panel && (
-    <div class="motion-picker" role="group" aria-label="选择小黑的动作">
-      {motions.map(({ label }, index) => (
-        <button type="button" data-motion={index}>{label}</button>
-      ))}
-    </div>
-  )}
+<div data-xiaohei data-idle={idle} data-motions={JSON.stringify(motions)}>
+  <button type="button" aria-label="点击罗小黑随机播放动作">
+    <img src={idle} width="200" height="200" alt="" />
+  </button>
+  <p class="visually-hidden" role="status"></p>
 </div>
 
 <script>
@@ -45,158 +29,58 @@ const motions = [
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   for (const mascot of document.querySelectorAll<HTMLElement>('[data-xiaohei]')) {
-    const avatarButton = mascot.querySelector<HTMLButtonElement>('[data-avatar]');
-    const avatar = avatarButton?.querySelector('img');
-    const reaction = mascot.querySelector('.reaction');
-    const actionButtons = mascot.querySelectorAll<HTMLButtonElement>('[data-motion]');
+    const button = mascot.querySelector('button');
+    const avatar = mascot.querySelector('img');
+    const reaction = mascot.querySelector('[role="status"]');
     const { idle, motions: motionData } = mascot.dataset;
-    if (!avatarButton || !avatar || !reaction || !idle || !motionData) continue;
+    if (!button || !avatar || !reaction || !idle || !motionData) continue;
 
     const motions: Motion[] = JSON.parse(motionData);
-    let nextMotion = 0;
+    let lastIndex = -1;
     let resetTimer: number | undefined;
 
-    const play = (index: number) => {
-      const motion = motions[index];
-      nextMotion = (index + 1) % motions.length;
+    button.addEventListener('click', () => {
+      const choices = lastIndex === -1 ? motions.length : motions.length - 1;
+      const pick = Math.floor(Math.random() * choices);
+      lastIndex = lastIndex !== -1 && pick >= lastIndex ? pick + 1 : pick;
+      const motion = motions[lastIndex];
+
       window.clearTimeout(resetTimer);
       reaction.textContent = motion.message;
       avatar.src = reducedMotion.matches ? idle : motion.src;
-      actionButtons.forEach((button, buttonIndex) => button.toggleAttribute('data-active', buttonIndex === index));
       resetTimer = window.setTimeout(() => {
         avatar.src = idle;
         reaction.textContent = '';
-        actionButtons[index]?.removeAttribute('data-active');
       }, motion.duration);
-    };
-
-    avatarButton.addEventListener('click', () => play(nextMotion));
-    actionButtons.forEach((button, index) => button.addEventListener('click', () => play(index)));
+    });
   }
 </script>
 
 <style>
-  .mascot { position: relative; flex: none; }
-
   button {
-    color: inherit;
-    font: inherit;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    aspect-ratio: 1;
+    padding: 0;
+    border: 0;
+    border-radius: 14px;
+    background: transparent;
     cursor: pointer;
   }
 
-  .avatar {
-    display: grid;
-    width: 42px;
-    height: 42px;
-    padding: 2px;
-    border: 1px solid #dce6d4;
-    place-items: center;
-    background: #e9efdf;
-    border-radius: 12px;
-  }
-
-  .avatar:hover { background: #dde9d4; }
-  img { width: 100%; height: 100%; object-fit: contain; }
-
-  .mascot:not(.mascot-panel) .reaction {
-    position: absolute;
-    z-index: 2;
-    top: calc(100% + 6px);
-    left: 1px;
-    white-space: nowrap;
-    padding: 4px 9px;
-    border-radius: 7px;
-    color: #f8fcf3;
-    background: var(--deep);
-    font-size: .78rem;
-    pointer-events: none;
-  }
-
-  .mascot:not(.mascot-panel) .reaction:empty { padding: 0; }
-
-  .mascot-panel { width: 100%; }
-
-  h2 {
-    margin-bottom: 16px;
-    font-size: 1.16rem;
-    font-weight: 780;
-    letter-spacing: .02em;
-  }
-
-  .mascot-panel .stage {
-    display: grid;
-    place-items: center;
-    min-height: 194px;
-    border: 1px solid #dee7d6;
-    border-radius: 17px;
-    background: radial-gradient(ellipse at 50% 39%, #f8f8df, #e7efda 61%, #dfe9d7);
-  }
-
-  .mascot-panel .avatar {
-    width: 168px;
-    height: 168px;
-    padding: 0;
-    border: 0;
-    border-radius: 17px;
-    background: transparent;
-  }
-
-  .mascot-panel img {
-    filter: drop-shadow(0 8px 7px #253a2926);
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 7px 9px #0d191299);
     transition: transform .2s ease;
   }
 
-  .mascot-panel .avatar:hover img { transform: scale(1.045); }
-
-  .mascot-panel .reaction {
-    min-height: 1.8em;
-    margin-block: 6px 9px;
-    color: var(--green);
-    text-align: center;
-    font-size: .82rem;
-    line-height: 1.6;
-  }
-
-  .motion-picker {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 7px;
-  }
-
-  .motion-picker button {
-    min-height: 40px;
-    padding: 5px;
-    border: 1px solid #dce3d6;
-    border-radius: 8px;
-    background: #f4f6ec;
-    font-size: .85rem;
-    font-weight: 650;
-  }
-
-  .motion-picker button:hover,
-  .motion-picker button[data-active] {
-    border-color: #a3ba91;
-    background: #e4efd9;
-    color: var(--deep);
-  }
-
-  @media (min-width: 646px) and (max-width: 1040px) {
-    .mascot-panel {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
-      grid-template-rows: auto 1fr auto;
-      gap: 9px 22px;
-      align-items: center;
-    }
-
-    .mascot-panel .stage { grid-row: 1 / span 3; }
-    .mascot-panel h2, .mascot-panel .reaction { margin: 0; }
-    .mascot-panel .reaction { grid-row: 3; text-align: left; }
-    .motion-picker { grid-column: 2; grid-row: 2; }
-  }
+  button:hover img { transform: scale(1.055); }
 
   @media (prefers-reduced-motion: reduce) {
-    .mascot-panel img { transition: none; }
-    .mascot-panel .avatar:hover img { transform: none; }
+    img { transition: none; }
+    button:hover img { transform: none; }
   }
 </style>

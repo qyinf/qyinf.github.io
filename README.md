@@ -1,6 +1,6 @@
 # 柒羽的技术博客
 
-基于 Astro 的个人技术博客。首页介绍柒羽的学习背景与技术方向，并提供罗小黑互动侧栏。文章归档当前为空。
+基于 Astro 的个人技术博客。首页有《罗小黑战记》壁纸和可点击的小黑，文章通过 Read the blog 进入。文章归档当前为空。
 
 ## 本地预览
 
@@ -26,6 +26,6 @@ npm run dev
 
 ## 图片来源
 
-首页使用《罗小黑战记》的一张电影剧照，已转为 WebP 以减小体积。原图来自 [SPICE 的电影报道](https://spice.eplus.jp/articles/278279)，素材文件为 `public/legend-of-hei.webp`。来源页未标注这张剧照的开放使用许可。
+首页壁纸使用 [《罗小黑战记》电视动画官网](https://luoxiaohei-movie.com/tv/) 的一张群像海报。原图为官网的 `assets/img/main_02.jpg`，通过 WebP 优化后位于 `public/luoxiaohei-tv-poster.webp`。
 
-页眉 Logo 和侧栏的六段动画素材来自 [opensetk/dsh-xiaohei 的素材目录](https://github.com/opensetk/dsh-xiaohei/tree/2fc2610f341c9a17426804ccfd519dc0a2f18a2a/assets)。上游将这些素材标为仅供学习交流使用，见其 [素材来源说明](https://github.com/opensetk/dsh-xiaohei/blob/2fc2610f341c9a17426804ccfd519dc0a2f18a2a/README.md#素材来源)。
+小黑的静止图和随机播放的六段动画素材来自 [opensetk/dsh-xiaohei 的素材目录](https://github.com/opensetk/dsh-xiaohei/tree/2fc2610f341c9a17426804ccfd519dc0a2f18a2a/assets)。上游将这些素材标为仅供学习交流使用，见其 [素材来源说明](https://github.com/opensetk/dsh-xiaohei/blob/2fc2610f341c9a17426804ccfd519dc0a2f18a2a/README.md#素材来源)。
