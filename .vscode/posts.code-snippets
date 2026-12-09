@@ -1,0 +1,16 @@
+{
+  "新建博客文章": {
+    "scope": "markdown,mdx",
+    "prefix": "blogpost",
+    "body": [
+      "---",
+      "title: \"${1:文章标题}\"",
+      "description: \"${2:用一句话概括文章}\"",
+      "date: ${CURRENT_YEAR}-${CURRENT_MONTH}-${CURRENT_DATE}",
+      "---",
+      "",
+      "$0"
+    ],
+    "description": "插入博客文章的标题、摘要和当天日期"
+  }
+}

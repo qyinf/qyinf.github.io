@@ -1,0 +1,40 @@
+{
+  "folders": [
+    {
+      "name": "柒羽的技术博客",
+      "path": "."
+    }
+  ],
+  "settings": {
+    "[markdown]": {
+      "editor.wordWrap": "on",
+      "editor.tabCompletion": "onlySnippets"
+    },
+    "files.exclude": {
+      "**/.astro": true,
+      "**/dist": true,
+      "**/node_modules": true
+    }
+  },
+  "tasks": {
+    "version": "2.0.0",
+    "tasks": [
+      {
+        "label": "预览博客",
+        "type": "shell",
+        "command": "npm",
+        "windows": {
+          "command": "npm.cmd"
+        },
+        "args": ["run", "dev", "--", "--host", "127.0.0.1", "--port", "4323"],
+        "options": {
+          "cwd": "${workspaceFolder}"
+        },
+        "problemMatcher": [],
+        "presentation": {
+          "panel": "dedicated"
+        }
+      }
+    ]
+  }
+}

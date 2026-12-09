@@ -18,6 +18,27 @@ npm run dev
 - 站名和站点描述在 `src/site.ts`，首页简介在 `src/pages/index.astro`。
 - 以后将 `.md` 或 `.mdx` 文件放进 `src/content/posts/` 即可发文。建议用短英文文件名作为链接。文章需要 `title`、`description`、`date`，日期格式为 `YYYY-MM-DD`。可选字段为 `tags` 和 `draft`。设置 `draft: true` 后，文章不会出现在构建的列表或详情页。MDX 文件可以导入 Astro 组件。
 
+### 用 VS Code 写作
+
+1. 在 VS Code 打开 `qyinf-blog.code-workspace`，在 `src/content/posts/` 新建一个 `.md` 文件。
+2. 在空文件里输入 `blogpost` 并按 Tab，填写标题和摘要，然后写正文。也可从命令面板的 **Insert Snippet** 选择「新建博客文章」。
+3. 从 **Terminal → Run Task** 运行「预览博客」，打开 [本地预览](http://127.0.0.1:4323/)。首次在新电脑预览时，在仓库目录运行 `npm ci`。
+4. 确认后，在 **源代码管理** 中暂存文章，提交并推送到 `main`。
+
+### 写 LaTeX 公式
+
+在 `.md` 或 `.mdx` 正文中使用 `$...$` 写行内公式。独立公式可以在一行写 `$$...$$`，也可以把两个 `$$` 放在各自的一行。
+
+```markdown
+行内公式 $E = mc^2$。
+
+$$
+\sum_{i=1}^{n} i = \frac{n(n+1)}{2}
+$$
+```
+
+公式由 KaTeX 在构建时渲染。要显示普通美元符号，可以写 `\$`。
+
 ## GitHub Pages
 
 [站点](https://qyinf.github.io/) 对应 [qyinf/qyinf.github.io](https://github.com/qyinf/qyinf.github.io) 仓库。推送到 `main` 分支会自动构建并发布，也可在 **Actions → Deploy Astro to GitHub Pages** 手动运行。

@@ -5,6 +5,7 @@ import Icon from '../../components/Icon.astro';
 import Layout from '../../layouts/Layout.astro';
 import { publishedPosts } from '../../posts';
 import { formatDate, href } from '../../site';
+import 'katex/dist/katex.min.css';
 
 interface Props {
   post: CollectionEntry<'posts'>;

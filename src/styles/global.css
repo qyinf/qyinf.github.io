@@ -204,6 +204,8 @@ main:has(.page-intro), main:has(.detail-page) { padding-bottom: 64px; }
 .prose ul, .prose ol { padding-inline-start: 1.5em; }
 .prose a { color: var(--green); }
 .prose pre { padding: 18px; border-radius: 11px; overflow: auto; }
+.prose .katex-display { max-width: 100%; overflow: auto hidden; padding-block: .25em; }
+.prose .katex-display > .katex { min-width: max-content; }
 .prose :not(pre) > code { padding: .1em .35em; border-radius: 4px; background: var(--tint); }
 .prose blockquote { margin-inline: 0; padding-inline-start: 16px; border-left: 3px solid #a5be9f; color: var(--muted); }
 .prose img { height: auto; border-radius: 9px; }
