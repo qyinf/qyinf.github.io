@@ -1,7 +1,6 @@
 export const site = {
   name: '柒羽的技术博客',
   description: '柒羽的个人技术博客。关注 AI Infrastructure、GPU 计算与高效模型推理。',
-  topics: ['CUDA', 'AI Infra', '推理优化'],
 };
 
 export function href(path = '') {

@@ -1,6 +1,6 @@
 # 柒羽的技术博客
 
-基于 Astro 的个人技术博客。首页有《罗小黑战记》壁纸和可点击的小黑，文章通过 Read the blog 进入。文章归档当前为空。
+基于 Astro 的个人技术博客。文章通过首页的 Read the blog 进入。首页和文章页的小黑会在悬停时随机播放动画，并在鼠标移开后停止。
 
 ## 本地预览
 
@@ -26,6 +26,8 @@ npm run dev
 
 ## 图片来源
 
-首页壁纸使用 [《罗小黑战记》电视动画官网](https://luoxiaohei-movie.com/tv/) 的一张群像海报。原图为官网的 `assets/img/main_02.jpg`，通过 WebP 优化后位于 `public/luoxiaohei-tv-poster.webp`。
+- 首页壁纸来自 [《罗小黑战记》电视动画官网](https://luoxiaohei-movie.com/tv/)。网站使用其中无字的 `assets/img/main.jpg`，素材优化后位于 `public/luoxiaohei-tv-poster.webp`。
+- 首页头像使用きんばくまん创作的 [普瑞赛斯 Q 版插画](https://www.pixiv.net/artworks/129218237)，素材优化后位于 `public/priestess-avatar.webp`。
+- 文章壁纸取自 [《奥日与黑暗森林》的 Steam 商店截图](https://store.steampowered.com/app/261570/Ori_and_the_Blind_Forest/)，素材优化后位于 `public/ori-blind-forest.webp`。
 
 小黑的静止图和随机播放的六段动画素材来自 [opensetk/dsh-xiaohei 的素材目录](https://github.com/opensetk/dsh-xiaohei/tree/2fc2610f341c9a17426804ccfd519dc0a2f18a2a/assets)。上游将这些素材标为仅供学习交流使用，见其 [素材来源说明](https://github.com/opensetk/dsh-xiaohei/blob/2fc2610f341c9a17426804ccfd519dc0a2f18a2a/README.md#素材来源)。

@@ -3,19 +3,19 @@ import { href } from '../site';
 
 const idle = href('xiaohei/main-base.png');
 const motions = [
-  { file: 'main-wave.webp', message: '小黑在打招呼', duration: 3120 },
-  { file: 'main-play-heixiu.webp', message: '小黑在玩嘿咻', duration: 1920 },
-  { file: 'main-run.webp', message: '小黑在奔跑', duration: 1920 },
-  { file: 'main-roll.webp', message: '小黑在翻滚', duration: 1920 },
-  { file: 'main-eat.webp', message: '小黑在吃鸡腿', duration: 1760 },
-  { file: 'main-celebrate.webp', message: '小黑在庆祝', duration: 1600 },
+  { file: 'main-wave.webp', message: '小黑在打招呼' },
+  { file: 'main-play-heixiu.webp', message: '小黑在玩嘿咻' },
+  { file: 'main-run.webp', message: '小黑在奔跑' },
+  { file: 'main-roll.webp', message: '小黑在翻滚' },
+  { file: 'main-eat.webp', message: '小黑在吃鸡腿' },
+  { file: 'main-celebrate.webp', message: '小黑在庆祝' },
 ].map(({ file, ...motion }) => ({ ...motion, src: href(`xiaohei/${file}`) }));
 ---
 
 <div data-xiaohei data-idle={idle} data-motions={JSON.stringify(motions)}>
-  <button type="button" aria-label="点击罗小黑随机播放动作">
+  <div class="pet" data-pet role="group" tabindex="0" aria-label="罗小黑，悬停或聚焦时播放动画">
     <img src={idle} width="200" height="200" alt="" />
-  </button>
+  </div>
   <p class="visually-hidden" role="status"></p>
 </div>
 
@@ -23,50 +23,53 @@ const motions = [
   interface Motion {
     src: string;
     message: string;
-    duration: number;
   }
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   for (const mascot of document.querySelectorAll<HTMLElement>('[data-xiaohei]')) {
-    const button = mascot.querySelector('button');
+    const pet = mascot.querySelector<HTMLElement>('[data-pet]');
     const avatar = mascot.querySelector('img');
     const reaction = mascot.querySelector('[role="status"]');
     const { idle, motions: motionData } = mascot.dataset;
-    if (!button || !avatar || !reaction || !idle || !motionData) continue;
+    if (!pet || !avatar || !reaction || !idle || !motionData) continue;
 
     const motions: Motion[] = JSON.parse(motionData);
     let lastIndex = -1;
-    let resetTimer: number | undefined;
+    let playing = false;
 
-    button.addEventListener('click', () => {
+    const play = () => {
+      if (playing) return;
+      playing = true;
       const choices = lastIndex === -1 ? motions.length : motions.length - 1;
       const pick = Math.floor(Math.random() * choices);
       lastIndex = lastIndex !== -1 && pick >= lastIndex ? pick + 1 : pick;
       const motion = motions[lastIndex];
 
-      window.clearTimeout(resetTimer);
       reaction.textContent = motion.message;
       avatar.src = reducedMotion.matches ? idle : motion.src;
-      resetTimer = window.setTimeout(() => {
-        avatar.src = idle;
-        reaction.textContent = '';
-      }, motion.duration);
-    });
+    };
+
+    const stop = () => {
+      playing = false;
+      avatar.src = idle;
+      reaction.textContent = '';
+    };
+
+    pet.addEventListener('pointerenter', play);
+    pet.addEventListener('pointerleave', stop);
+    pet.addEventListener('focus', play);
+    pet.addEventListener('blur', stop);
   }
 </script>
 
 <style>
-  button {
+  .pet {
     display: grid;
     place-items: center;
     width: 100%;
     aspect-ratio: 1;
-    padding: 0;
-    border: 0;
     border-radius: 14px;
-    background: transparent;
-    cursor: pointer;
   }
 
   img {
@@ -77,10 +80,10 @@ const motions = [
     transition: transform .2s ease;
   }
 
-  button:hover img { transform: scale(1.055); }
+  .pet:hover img { transform: scale(1.055); }
 
   @media (prefers-reduced-motion: reduce) {
     img { transition: none; }
-    button:hover img { transform: none; }
+    .pet:hover img { transform: none; }
   }
 </style>

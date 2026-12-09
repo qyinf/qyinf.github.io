@@ -11,9 +11,11 @@ const poster = href('luoxiaohei-tv-poster.webp');
 <Layout section="home">
   <div class="wallpaper" style={`--poster: url("${poster}")`}>
     <img src={poster} width="1400" height="1960" fetchpriority="high"
-      alt="《罗小黑战记》电视动画海报，罗小黑、罗小白、山新、阿根和比丢在森林溪边。" />
+      alt="《罗小黑战记》无字群像图，罗小黑、小白、山新、阿根和比丢在森林溪边。" />
   </div>
   <section class="landing" lang="en" aria-labelledby="profile-title">
+    <img class="profile-avatar" src={href('priestess-avatar.webp')} width="320" height="320"
+      alt="Chibi Priestess from Arknights" />
     <h1 id="profile-title">qyinf</h1>
     <p class="profile-words"><span>BUAA</span><span>AI infra</span></p>
     <a class="blog-link" href={href('posts/')}>Read the blog <Icon name="arrow" size={19} /></a>
@@ -50,7 +52,7 @@ const poster = href('luoxiaohei-tv-poster.webp');
     max-width: none;
     opacity: .83;
     filter: blur(.55px) saturate(.85);
-    mask-image: linear-gradient(90deg, transparent, black 15%, black 91%, transparent),
+    mask-image: linear-gradient(90deg, transparent, black 9%, black 91%, transparent),
       linear-gradient(180deg, transparent, black 8%, black 90%, transparent);
     mask-composite: intersect;
   }
@@ -72,10 +74,21 @@ const poster = href('luoxiaohei-tv-poster.webp');
     font-family: "Aptos", "Segoe UI", system-ui, sans-serif;
   }
 
+  .profile-avatar {
+    width: clamp(108px, 12vw, 155px);
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border: 3px solid #f6f5dc;
+    border-radius: 50%;
+    background: #f6f5dc;
+    box-shadow: 0 12px 34px #101b14a6;
+    margin-bottom: 18px;
+  }
+
   h1 {
-    margin-left: -.035em;
-    font: 400 clamp(7rem, 14.4vw, 13.15rem)/.83 "Instrument Serif", Georgia, serif;
-    letter-spacing: -.035em;
+    font: 400 clamp(2.65rem, 5vw, 4.25rem)/.95 "Instrument Serif", Georgia, serif;
+    letter-spacing: -.02em;
     color: #fdf8e8;
     text-shadow: 0 8px 34px #111e1561;
   }
@@ -84,9 +97,9 @@ const poster = href('luoxiaohei-tv-poster.webp');
     display: flex;
     align-items: center;
     gap: 14px;
-    margin-top: 26px;
+    margin-top: 11px;
     color: #edf3c9;
-    font-size: clamp(1.1rem, 1.8vw, 1.44rem);
+    font-size: clamp(.98rem, 1.45vw, 1.2rem);
     font-weight: 600;
     letter-spacing: .035em;
   }
@@ -109,7 +122,7 @@ const poster = href('luoxiaohei-tv-poster.webp');
     display: inline-flex;
     align-items: center;
     gap: 14px;
-    margin-top: 34px;
+    margin-top: 24px;
     padding: 12px 17px;
     border: 1px solid #f3f4c978;
     border-radius: 100px;
@@ -153,12 +166,11 @@ const poster = href('luoxiaohei-tv-poster.webp');
     .landing {
       align-content: end;
       min-height: calc(100svh - var(--home-header-height));
-      padding-block: clamp(230px, 52svh, 520px) clamp(54px, 9svh, 92px);
+      padding-block: clamp(205px, 48svh, 490px) clamp(48px, 8svh, 84px);
     }
 
-    h1 { font-size: clamp(5.75rem, 20vw, 8rem); }
-    .profile-words { margin-top: 17px; }
-    .blog-link { margin-top: 23px; gap: 8px; }
+    .profile-avatar { width: 96px; margin-bottom: 13px; }
+    .blog-link { margin-top: 19px; gap: 8px; }
     .floating-cat { right: 13px; bottom: 20px; width: clamp(100px, 28vw, 134px); }
   }
 

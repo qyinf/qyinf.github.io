@@ -25,7 +25,6 @@ const { Content } = await render(post);
     <header class="detail-intro">
       <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
       <h1>{post.data.title}</h1>
-      <p>{post.data.description}</p>
       {post.data.tags.length > 0 && <ul class="tags" aria-label="主题">
         {post.data.tags.map((tag) => <li>{tag}</li>)}
       </ul>}

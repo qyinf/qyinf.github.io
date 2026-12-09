@@ -1,5 +1,6 @@
 ---
 import { href, site } from '../site';
+import Xiaohei from '../components/Xiaohei.astro';
 import '../styles/global.css';
 
 interface Props {
@@ -13,6 +14,8 @@ const pageTitle = title ? `${title} · ${site.name}` : site.name;
 const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
 const repository = import.meta.env.PUBLIC_REPOSITORY_URL;
 const immersive = section === 'home';
+const reading = section === 'posts';
+const themeColor = immersive ? '#233225' : reading ? '#0b1c39' : '#f8f8f1';
 ---
 
 <!doctype html>
@@ -21,14 +24,17 @@ const immersive = section === 'home';
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content={immersive ? '#233225' : '#f8f8f1'} />
+    <meta name="theme-color" content={themeColor} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     {canonical && <link rel="canonical" href={canonical.href} />}
     <link rel="icon" type="image/png" href={href('xiaohei/main-base.png')} />
     <title>{pageTitle}</title>
   </head>
-  <body class:list={{ immersive }}>
+  <body class:list={{ immersive, reading }}>
+    {reading && <div class="reading-wallpaper" aria-hidden="true">
+      <img src={href('ori-blind-forest.webp')} width="1680" height="945" alt="" fetchpriority="high" />
+    </div>}
     <a class="skip-link" href="#main">跳到正文</a>
     <header class="site-header">
       <div class="wrap header-inner">
@@ -38,6 +44,7 @@ const immersive = section === 'home';
     <main id="main" class="wrap">
       <slot />
     </main>
+    {reading && <div class="wrap reading-companion"><Xiaohei /></div>}
     {!immersive && <footer class="site-footer">
       <div class="wrap footer-inner">
         <a class="brand" href={href()}>{site.name}</a>
