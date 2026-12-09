@@ -1,0 +1,20 @@
+---
+import Icon from '../../components/Icon.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import Layout from '../../layouts/Layout.astro';
+import { projects } from '../../projects';
+---
+
+<Layout title="项目" description="正在规划的实验与已完成的项目。" section="projects">
+  <div class="page-intro">
+    <span class="page-icon"><Icon name="code" size={25} /></span>
+    <h1>项目</h1>
+    <p>实验范围、验证方法和公开成果。</p>
+  </div>
+  <section aria-labelledby="projects-heading">
+    <h2 id="projects-heading" class="visually-hidden">实验与项目</h2>
+    <ul class="project-grid">
+      {projects.map((project) => <ProjectCard project={project} />)}
+    </ul>
+  </section>
+</Layout>

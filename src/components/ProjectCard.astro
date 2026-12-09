@@ -1,0 +1,28 @@
+---
+import type { Project } from '../projects';
+import { href } from '../site';
+import Icon from './Icon.astro';
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+---
+
+<li>
+  <a class="project-card" href={href(`projects/${project.slug}/`)}>
+    <div class="card-top">
+      <span class:list={['project-icon', project.icon]}><Icon name={project.icon} size={24} /></span>
+      <span class:list={['status', { complete: project.status === '已实现' }]}>{project.status}</span>
+    </div>
+    <h3>{project.title}</h3>
+    <p>{project.summary}</p>
+    <div class="card-bottom">
+      <ul class="tags" aria-label="技术">
+        {project.tags.map((tag) => <li>{tag}</li>)}
+      </ul>
+      <span class="card-arrow"><Icon name="arrow" size={17} /></span>
+    </div>
+  </a>
+</li>

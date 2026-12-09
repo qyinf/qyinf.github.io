@@ -1,0 +1,23 @@
+---
+import Icon from '../../components/Icon.astro';
+import PostList from '../../components/PostList.astro';
+import Layout from '../../layouts/Layout.astro';
+import { publishedPosts } from '../../posts';
+import { site } from '../../site';
+
+const posts = await publishedPosts();
+---
+
+<Layout title="文章" description="CUDA、AI Infra 与推理优化的技术笔记。" section="posts">
+  <div class="page-intro">
+    <span class="page-icon"><Icon name="book" size={24} /></span>
+    <h1>文章</h1>
+    <ul class="hero-topics" aria-label="写作主题">
+      {site.topics.map((topic) => <li>{topic}</li>)}
+    </ul>
+  </div>
+  <section aria-labelledby="archive-heading">
+    <h2 id="archive-heading" class="visually-hidden">文章归档</h2>
+    <PostList posts={posts} />
+  </section>
+</Layout>

@@ -1,0 +1,37 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { postHref } from '../posts';
+import { formatDate } from '../site';
+import Icon from './Icon.astro';
+
+interface Props {
+  posts: CollectionEntry<'posts'>[];
+}
+
+const { posts } = Astro.props;
+---
+
+{posts.length === 0 ? (
+  <div class="empty-state">
+    <span class="empty-icon"><Icon name="book" size={24} /></span>
+    <p>还没有发布文章</p>
+  </div>
+) : (
+  <ul class="post-list">
+    {posts.map(({ id, data }) => (
+      <li>
+        <a class="post-row" href={postHref(id)}>
+          <div>
+            <h3>{data.title}</h3>
+            <p>{data.description}</p>
+            {data.tags.length > 0 && <ul class="tags" aria-label="主题">
+              {data.tags.map((tag) => <li>{tag}</li>)}
+            </ul>}
+          </div>
+          <time datetime={data.date.toISOString()}>{formatDate(data.date)}</time>
+          <Icon name="arrow" />
+        </a>
+      </li>
+    ))}
+  </ul>
+)}

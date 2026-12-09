@@ -1,0 +1,50 @@
+---
+import Icon from '../components/Icon.astro';
+import PostList from '../components/PostList.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import Layout from '../layouts/Layout.astro';
+import { publishedPosts } from '../posts';
+import { projects } from '../projects';
+import { href, site } from '../site';
+
+const latestPosts = (await publishedPosts()).slice(0, 3);
+---
+
+<Layout section="home">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <ul class="hero-topics" aria-label="关注方向">
+        {site.topics.map((topic) => <li>{topic}</li>)}
+      </ul>
+      <h1 id="hero-title">把问题弄懂，<br /><span>把实验跑通。</span></h1>
+      <p>这里记录我怎么拆解技术问题、设计实验，以及从结果里学到了什么。</p>
+      <div class="hero-actions">
+        <a class="button primary" href={href('projects/')}>浏览项目 <Icon name="arrow" size={18} /></a>
+        <a class="button secondary" href={href('posts/')}>阅读文章</a>
+      </div>
+    </div>
+    <figure class="hero-art">
+      <img src={href('legend-of-hei.webp')} alt="《罗小黑战记》中的小黑在溪边的绿苔石间抬头。"
+        width="1600" height="670" fetchpriority="high" />
+      <figcaption>
+        <a href="https://www.tandbmediaglobal.com/legend-of-hei">《罗小黑战记》电影剧照</a>
+      </figcaption>
+    </figure>
+  </section>
+  <section class="home-section" aria-labelledby="project-title">
+    <div class="section-heading">
+      <h2 id="project-title">实验与项目</h2>
+      <a class="text-link" href={href('projects/')}>全部项目 <Icon name="arrow" size={16} /></a>
+    </div>
+    <ul class="project-grid">
+      {projects.map((project) => <ProjectCard project={project} />)}
+    </ul>
+  </section>
+  <section class="home-section" aria-labelledby="post-title">
+    <div class="section-heading">
+      <h2 id="post-title">最新文章</h2>
+      <a class="text-link" href={href('posts/')}>文章归档 <Icon name="arrow" size={16} /></a>
+    </div>
+    <PostList posts={latestPosts} />
+  </section>
+</Layout>
