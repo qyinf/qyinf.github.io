@@ -1,6 +1,6 @@
 export const site = {
   name: '柒羽的技术博客',
-  description: '我的技术博客，记录 CUDA、AI Infra 与推理优化中的问题、实验和结论。',
+  description: '柒羽的个人技术博客。关注 AI Infrastructure、GPU 计算与高效模型推理。',
   topics: ['CUDA', 'AI Infra', '推理优化'],
 };
 
