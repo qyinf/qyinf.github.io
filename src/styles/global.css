@@ -217,16 +217,17 @@ main:has(.page-intro), main:has(.detail-page) { padding-bottom: 64px; }
 body.reading {
   isolation: isolate;
   min-height: 100svh;
-  background: #091528;
-  color: #f3f8ff;
-  --ink: #f3f8ff;
-  --green: #b5e6ff;
-  --muted: #bfd4ed;
-  --line: #b9ddf935;
-  --tint: #172b46;
+  background: #102e2a;
+  color: #f3fbf7;
+  --ink: #f3fbf7;
+  --green: #b8eedf;
+  --muted: #c2e0d9;
+  --line: #c2eddf4d;
+  --tint: #1a3836;
 }
 
-.reading :focus-visible { outline-color: #abebff; }
+.reading :focus-visible { outline-color: #bbf7e4; }
+.reading .site-header { background: linear-gradient(#06221ec4, #06221e87); }
 
 .reading-wallpaper {
   position: fixed;
@@ -246,8 +247,25 @@ body.reading {
   position: absolute;
   inset: 0;
   content: "";
-  background: linear-gradient(180deg, #061024c9, #091a3170 32%, #07111f3d 65%, #071021df);
+  background: linear-gradient(180deg, #09282463, #09282428 47%, transparent 72%, #09282481);
 }
+
+.return-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 8px 14px;
+  border: 1px solid #bee8dc85;
+  border-radius: 100px;
+  background: #102e2aeb;
+  color: #f3fbf7;
+  font-size: .88rem;
+  font-weight: 680;
+  text-decoration: none;
+}
+
+.return-link:hover { background: #24504a; }
 
 .reading .archive {
   width: min(100%, 52rem);
@@ -261,22 +279,27 @@ body.reading {
   background: none;
 }
 
+.reading .page-intro h1 {
+  color: #fff;
+  text-shadow: 0 2px 5px #0a2824, 0 0 17px #0a2824c9;
+}
+
 .reading main:has(.archive), .reading main:has(.detail-page) { padding-bottom: 28px; }
 .reading .post-list { display: grid; gap: 12px; border: 0; }
 
 .reading .post-row, .reading .detail-page, .reading .empty-state {
   border: 1px solid var(--line);
-  background: #08172ce8;
-  box-shadow: 0 14px 42px #07132169;
+  background: #102e2aeb;
+  box-shadow: 0 14px 42px #071e1b60;
   backdrop-filter: blur(12px);
 }
 
 .reading .post-row { padding: 18px 20px; border-radius: 15px; }
-.reading .post-row:hover { background: #122c47f5; }
+.reading .post-row:hover { background: #19423cf5; }
 .reading .detail-page { padding: clamp(21px, 4.4vw, 48px); border-radius: 20px; }
 .reading .detail-intro { margin-top: 14px; padding-bottom: 20px; }
-.reading .tags li { background: #19324d; color: #d0eaff; }
-.reading .site-footer { background: #07142590; }
+.reading .tags li { background: #24443d; color: #d6f5e9; }
+.reading .site-footer { background: #092521b5; }
 .reading .footer-inner { min-height: 65px; }
 
 .reading-companion {

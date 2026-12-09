@@ -1,14 +1,21 @@
 ---
+import Icon from '../../components/Icon.astro';
 import PostList from '../../components/PostList.astro';
 import Layout from '../../layouts/Layout.astro';
 import { publishedPosts } from '../../posts';
+import { href } from '../../site';
 
 const posts = await publishedPosts();
 ---
 
 <Layout title="文章" description="柒羽的文章归档。" section="posts">
   <div class="archive">
-    <header class="page-intro"><h1>文章</h1></header>
+    <header class="page-intro">
+      <a class="return-link" href={href()} lang="en" aria-label="Return to home">
+        <Icon name="back" size={17} /> Return
+      </a>
+      <h1>文章</h1>
+    </header>
     <section aria-labelledby="archive-heading">
       <h2 id="archive-heading" class="visually-hidden">文章归档</h2>
       <PostList posts={posts} />
