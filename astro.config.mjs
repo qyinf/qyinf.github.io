@@ -2,24 +2,24 @@ import mdx from '@astrojs/mdx';
 import { satteri } from '@astrojs/markdown-satteri';
 import { defineConfig } from 'astro/config';
 import katex from 'katex';
-import { defineMdastPlugin } from 'satteri';
+import { defineHastPlugin, defineMdastPlugin, htmlToHast } from 'satteri';
 
-function renderFormula(value, displayMode) {
-  const html = katex.renderToString(value, {
-    displayMode,
-    throwOnError: false,
-    trust: false,
-    errorColor: '#ff9b9b',
-  });
-  // Preserve LaTeX backslashes when Sätteri parses KaTeX's MathML annotations.
-  return { raw: html.replaceAll('\\', '&#92;'), mdxExpressions: false };
+function formulaNode(value, displayMode) {
+  return {
+    type: 'latex-source',
+    data: {
+      hName: displayMode ? 'div' : 'span',
+      hProperties: { dataLatexDisplay: displayMode ? 'block' : 'inline' },
+    },
+    children: [{ type: 'text', value }],
+  };
 }
 
-const latex = defineMdastPlugin({
-  name: 'render-latex',
+const markLatex = defineMdastPlugin({
+  name: 'mark-latex',
   options: { position: true },
   math(node) {
-    return renderFormula(node.value, true);
+    return formulaNode(node.value, true);
   },
   inlineMath(node, context) {
     const parent = context.parent(node);
@@ -28,12 +28,32 @@ const latex = defineMdastPlugin({
       const { start, end } = node.position;
       const source = context.source.slice(start.offset, end.offset);
       if (source.startsWith('$$') && source.endsWith('$$')) {
-        context.replaceNode(parent, renderFormula(node.value, true));
+        context.replaceNode(parent, formulaNode(node.value, true));
         return;
       }
     }
 
-    return renderFormula(node.value, false);
+    return formulaNode(node.value, false);
+  },
+});
+
+const renderLatex = defineHastPlugin({
+  name: 'render-latex',
+  element: {
+    filter: ['div', 'span'],
+    visit(node, context) {
+      const mode = node.properties.dataLatexDisplay;
+      if (mode !== 'block' && mode !== 'inline') return;
+
+      const html = katex.renderToString(context.textContent(node), {
+        displayMode: mode === 'block',
+        throwOnError: false,
+        trust: false,
+        errorColor: '#ff9b9b',
+      });
+      // Parse KaTeX as HTML so Markdown cannot alter the MathML annotations.
+      return htmlToHast(html, { fragment: true }).children[0];
+    },
   },
 });
 
@@ -46,7 +66,8 @@ export default defineConfig({
   markdown: {
     processor: satteri({
       features: { math: true },
-      mdastPlugins: [latex],
+      mdastPlugins: [markLatex],
+      hastPlugins: [renderLatex],
     }),
     shikiConfig: { theme: 'github-dark' },
   },

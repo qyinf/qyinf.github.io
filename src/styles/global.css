@@ -328,6 +328,14 @@ body.reading {
   .post-row { grid-template-columns: 1fr auto; gap: 7px 12px; }
   .post-row time { grid-row: 2; }
   .post-row > svg { grid-column: 2; grid-row: 1; }
+  .prose .katex:not(.katex-display > .katex) {
+    display: inline-block;
+    max-width: 100%;
+    overflow-x: auto;
+    vertical-align: middle;
+    padding-block: .12em;
+    padding-inline-end: .15em;
+  }
 }
 
 @media (max-width: 345px) {
